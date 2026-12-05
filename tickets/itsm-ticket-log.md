@@ -73,3 +73,40 @@ Refreshed the DHCP lease and flushed the local DNS cache. Verified 0% packet los
 ### What I Learned
 - Seeing a `169.254.x.x` (APIPA) address immediately tells you Windows couldn't reach a DHCP server.
 - Testing `ping 8.8.8.8` first (raw IP) and `nslookup` second (domain name) helps separate basic network connectivity from DNS problems.
+
+---
+
+## ITSD-3: Outlook Desktop Client Stuck on "Disconnected"
+
+- **Type:** Incident
+- **Priority:** Medium
+- **Urgency / Impact:** Medium / Minor (Localized)
+- **Status:** Done
+- **Environment:** Simulated Service Desk Scenario
+
+### Issue Reported
+User couldn't send or receive emails in the Outlook desktop app, and the bottom status bar was stuck on "Disconnected". Web browsing and Microsoft Teams were still working properly.
+
+### Initial Checks
+- Checked the Microsoft 365 Service Health dashboard to rule out an Exchange Online outage.
+- Confirmed other users in the office could send and receive email normally.
+- Tested Outlook on the Web (OWA) with the user—mail loaded fine there, confirming the issue was local to the desktop client and giving them an immediate workaround.
+
+### Troubleshooting Steps (Simulated)
+1. Checked the Send/Receive tab in Outlook to make sure "Work Offline" wasn't accidentally toggled on.
+2. Closed Outlook completely.
+3. Opened Windows Credential Manager and cleared cached Microsoft Office / M365 credentials.
+4. Reopened Outlook and had the user sign back in and complete MFA.
+
+### Findings
+A stale cached authentication token in Windows Credential Manager was stopping the Outlook desktop client from connecting to Exchange Online, even though network connectivity and the user's mailbox were healthy.
+
+### Resolution
+Cleared the cached Office credentials in Windows Credential Manager and re-authenticated the user in Outlook. Confirmed the status bar changed to "Connected to Microsoft Exchange" and all pending emails synced.
+
+### Customer Reply
+> Hi, your Outlook desktop app had an old saved login token stopping it from syncing with the mail server. I cleared out the cached credentials and reconnected your account, and your emails are coming through normally again. Let me know if anything else pops up!
+
+### What I Learned
+- Testing webmail (OWA) early is a fast way to prove whether an email issue is a server/account problem or just a local desktop client problem, while also keeping the user productive.
+- Stale tokens in Windows Credential Manager are one of the most common causes of Outlook desktop authentication loops.
