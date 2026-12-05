@@ -34,9 +34,8 @@ Unlocked the account and gave the user a temporary password. Stayed on the call 
 ### Customer Reply
 > Hi, thanks for calling in. I've unlocked your account and reset your password so you can get back into Teams and Outlook in time for your client meeting. Since you confirmed you're signed in and everything is working, I'll close this ticket off now. Good luck with the presentation!
 
-### What I Learned
-- Always verify the user's identity before unlocking an account or resetting a password, even if they are in a rush.
-- Checking sign-in logs and IP addresses first helps confirm whether a lockout is just a forgotten password or something suspicious.
+### Notes / Takeaway
+Always verify identity before unlocking an account or resetting a password, even when the user is rushing. Checking the sign-in logs and source IP first confirms whether it's just a forgotten password or something suspicious.
 
 ---
 
@@ -70,9 +69,8 @@ Refreshed the DHCP lease and flushed the local DNS cache. Verified 0% packet los
 ### Customer Reply
 > Hi, your laptop wasn't picking up a valid network address from the office Wi-Fi, so I refreshed your network connection and cleared the local DNS cache. Everything is back online now. Let me know if it drops out again today, otherwise I'll close this off.
 
-### What I Learned
-- Seeing a `169.254.x.x` (APIPA) address immediately tells you Windows couldn't reach a DHCP server.
-- Testing `ping 8.8.8.8` first (raw IP) and `nslookup` second (domain name) helps separate basic network connectivity from DNS problems.
+### Notes / Takeaway
+A `169.254.x.x` (APIPA) address means Windows couldn't reach a DHCP server. Running `ping 8.8.8.8` first and `nslookup` second helps separate general connection issues from DNS issues.
 
 ---
 
@@ -90,7 +88,7 @@ User couldn't send or receive emails in the Outlook desktop app, and the bottom 
 ### Initial Checks
 - Checked the Microsoft 365 Service Health dashboard to rule out an Exchange Online outage.
 - Confirmed other users in the office could send and receive email normally.
-- Tested Outlook on the Web (OWA) with the user—mail loaded fine there, confirming the issue was local to the desktop client and giving them an immediate workaround.
+- Tested Outlook on the Web (OWA) with the user. Mail loaded fine there, confirming the issue was only with the desktop app and giving them a quick workaround.
 
 ### Troubleshooting Steps (Simulated)
 1. Checked the Send/Receive tab in Outlook to make sure "Work Offline" wasn't accidentally toggled on.
@@ -99,7 +97,7 @@ User couldn't send or receive emails in the Outlook desktop app, and the bottom 
 4. Reopened Outlook and had the user sign back in and complete MFA.
 
 ### Findings
-A stale cached authentication token in Windows Credential Manager was stopping the Outlook desktop client from connecting to Exchange Online, even though network connectivity and the user's mailbox were healthy.
+An old cached login token in Windows Credential Manager was stopping the Outlook desktop client from connecting to Exchange Online, even though network connectivity and the user's mailbox were healthy.
 
 ### Resolution
 Cleared the cached Office credentials in Windows Credential Manager and re-authenticated the user in Outlook. Confirmed the status bar changed to "Connected to Microsoft Exchange" and all pending emails synced.
@@ -107,9 +105,8 @@ Cleared the cached Office credentials in Windows Credential Manager and re-authe
 ### Customer Reply
 > Hi, your Outlook desktop app had an old saved login token stopping it from syncing with the mail server. I cleared out the cached credentials and reconnected your account, and your emails are coming through normally again. Let me know if anything else pops up!
 
-### What I Learned
-- Testing webmail (OWA) early is a fast way to prove whether an email issue is a server/account problem or just a local desktop client problem, while also keeping the user productive.
-- Stale tokens in Windows Credential Manager are one of the most common causes of Outlook desktop authentication loops.
+### Notes / Takeaway
+Testing webmail (OWA) early proves whether the problem is with the mailbox/server or just the local desktop app, while keeping the user working. Stale tokens in Windows Credential Manager are a very common cause of Outlook connection issues.
 
 ---
 
@@ -125,9 +122,9 @@ Cleared the cached Office credentials in Windows Credential Manager and re-authe
 A remote staff member reported that their corporate VPN disconnects roughly every 10 minutes while working from home. Checking with the team confirmed 3 other remote staff were having the same drop-outs at the same intervals.
 
 ### Initial Checks
-- Checked how many users were affected—confirmed 4 remote users on different home ISPs were experiencing the exact same 10-minute disconnects.
-- Checked whether their home internet was dropping at the same time (local browsing stayed online, isolating the issue to the VPN tunnel).
-- Checked the internal IT status page to verify there was no planned firewall or VPN maintenance.
+- Checked how many users were affected and confirmed 4 remote users on different home ISPs were getting the exact same 10-minute disconnects.
+- Checked whether their home internet was dropping at the same time (local browsing stayed online, so the issue was isolated to the VPN tunnel).
+- Checked the internal IT status page to make sure there was no planned firewall or VPN maintenance.
 
 ### Troubleshooting Steps (Simulated)
 1. Collected exact disconnect timestamps (10:05, 10:15, 10:25 AM) and affected usernames.
@@ -136,7 +133,7 @@ A remote staff member reported that their corporate VPN disconnects roughly ever
 4. Packaged all diagnostic findings into the ticket notes and escalated to the L2 Network team.
 
 ### Findings
-Because multiple users across different ISPs were disconnecting on a strict 10-minute cycle while their local internet stayed stable, the root cause pointed to a server-side VPN gateway or firewall session timeout rather than an individual endpoint problem.
+Because multiple users across different ISPs were disconnecting on a strict 10-minute cycle while their local internet stayed up, the issue pointed to a VPN gateway or firewall session timeout rather than a single laptop problem.
 
 ### Escalation & Current Status
 Ticket remains open in **In Progress** and has been escalated to the L2 Network team with full timestamps, logs, and `tracert` output for firewall/gateway inspection.
@@ -144,9 +141,8 @@ Ticket remains open in **In Progress** and has been escalated to the L2 Network 
 ### Customer Reply
 > Hi, I've confirmed a few other remote staff are seeing the exact same 10-minute VPN drop-outs, which points to a wider network or VPN gateway issue rather than your laptop. I've gathered the timestamps and connection logs from everyone affected and escalated this as a priority to our Level 2 Network team. I'll send you an update as soon as they have more details or a fix.
 
-### What I Learned
-- Always check multi-user impact early—if several people across different networks hit the same failure pattern, stop troubleshooting one laptop and treat it as a higher-priority infrastructure incident.
-- A good L2 escalation includes specific timestamps, affected usernames, logs, and `tracert` results so the L2 engineer doesn't have to go back and ask basic questions.
+### Notes / Takeaway
+Always check multi-user impact early. When several people across different networks hit the exact same failure pattern, treat it as a higher-priority infrastructure issue and include timestamps, logs, and `tracert` results when escalating to L2.
 
 ---
 
@@ -165,14 +161,14 @@ The Finance Manager submitted an access request for a new Finance team starter t
 - Checked that the ticket had written approval from the Finance Manager attached before granting access to departmental resources.
 - Verified the user's standard account was already active in Microsoft Entra ID.
 
-### Troubleshooting / Fulfilment Steps (Simulated)
-1. Verified line manager approval in line with Role-Based Access Control (RBAC) and Least Privilege policy.
+### Fulfilment Steps (Simulated)
+1. Verified manager approval before making any access changes (RBAC / Least Privilege).
 2. Added the new starter's account to the `SG-Finance-Staff` security group in Microsoft Entra ID to grant access to the Finance Teams workspace.
 3. Opened the Exchange Admin Center and granted the user **Full Access** and **Send As** permissions on the `finance@company.com` shared mailbox.
 4. Confirmed with the user that both the shared mailbox and Teams channel appeared after restarting Outlook.
 
 ### Findings
-Standard onboarding access request with valid manager approval. Using security groups and shared mailbox delegation kept permissions clean and easy to audit.
+Standard onboarding access request with valid manager approval. Using security groups and shared mailbox delegation keeps permissions clean and easy to audit.
 
 ### Resolution
 Provisioned security group membership and shared mailbox permissions, verified access with the user, and closed the service request.
@@ -180,6 +176,5 @@ Provisioned security group membership and shared mailbox permissions, verified a
 ### Customer Reply
 > Hi, welcome to the team! I've set up your access to the Finance shared mailbox and the Finance Teams channel. If the shared mailbox doesn't show up in Outlook straight away, give Outlook a quick restart and it should appear within 15 minutes. Let me know if you need any help getting settled in!
 
-### What I Learned
-- Never grant access to shared mailboxes or department channels without documented manager approval first.
-- Managing access through security groups (`SG-Finance-Staff`) is much cleaner and safer than assigning one-off permissions directly to individual users.
+### Notes / Takeaway
+Never grant access to shared mailboxes or department channels without documented manager approval. Managing access through security groups (`SG-Finance-Staff`) is much cleaner than assigning permissions directly to individual accounts.
