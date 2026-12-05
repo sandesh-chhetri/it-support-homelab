@@ -110,3 +110,40 @@ Cleared the cached Office credentials in Windows Credential Manager and re-authe
 ### What I Learned
 - Testing webmail (OWA) early is a fast way to prove whether an email issue is a server/account problem or just a local desktop client problem, while also keeping the user productive.
 - Stale tokens in Windows Credential Manager are one of the most common causes of Outlook desktop authentication loops.
+
+---
+
+## ITSD-4: Corporate VPN Disconnecting Every 10 Minutes for Multiple Remote Staff
+
+- **Type:** Incident
+- **Priority:** High
+- **Urgency / Impact:** High / Significant (Large)
+- **Status:** In Progress (Escalated to L2 Network)
+- **Environment:** Simulated Service Desk Scenario
+
+### Issue Reported
+A remote staff member reported that their corporate VPN disconnects roughly every 10 minutes while working from home. Checking with the team confirmed 3 other remote staff were having the same drop-outs at the same intervals.
+
+### Initial Checks
+- Checked how many users were affected—confirmed 4 remote users on different home ISPs were experiencing the exact same 10-minute disconnects.
+- Checked whether their home internet was dropping at the same time (local browsing stayed online, isolating the issue to the VPN tunnel).
+- Checked the internal IT status page to verify there was no planned firewall or VPN maintenance.
+
+### Troubleshooting Steps (Simulated)
+1. Collected exact disconnect timestamps (10:05, 10:15, 10:25 AM) and affected usernames.
+2. Gathered each user's public IP address and exported their local VPN client logs.
+3. Ran `tracert` toward the corporate VPN gateway endpoint to check for packet drops or routing loops.
+4. Packaged all diagnostic findings into the ticket notes and escalated to the L2 Network team.
+
+### Findings
+Because multiple users across different ISPs were disconnecting on a strict 10-minute cycle while their local internet stayed stable, the root cause pointed to a server-side VPN gateway or firewall session timeout rather than an individual endpoint problem.
+
+### Escalation & Current Status
+Ticket remains open in **In Progress** and has been escalated to the L2 Network team with full timestamps, logs, and `tracert` output for firewall/gateway inspection.
+
+### Customer Reply
+> Hi, I've confirmed a few other remote staff are seeing the exact same 10-minute VPN drop-outs, which points to a wider network or VPN gateway issue rather than your laptop. I've gathered the timestamps and connection logs from everyone affected and escalated this as a priority to our Level 2 Network team. I'll send you an update as soon as they have more details or a fix.
+
+### What I Learned
+- Always check multi-user impact early—if several people across different networks hit the same failure pattern, stop troubleshooting one laptop and treat it as a higher-priority infrastructure incident.
+- A good L2 escalation includes specific timestamps, affected usernames, logs, and `tracert` results so the L2 engineer doesn't have to go back and ask basic questions.
