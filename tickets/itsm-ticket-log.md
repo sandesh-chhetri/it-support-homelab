@@ -37,3 +37,39 @@ Unlocked the account and gave the user a temporary password. Stayed on the call 
 ### What I Learned
 - Always verify the user's identity before unlocking an account or resetting a password, even if they are in a rush.
 - Checking sign-in logs and IP addresses first helps confirm whether a lockout is just a forgotten password or something suspicious.
+
+---
+
+## ITSD-2: Wi-Fi Connected, No Internet Access - Floor 2 Laptop
+
+- **Type:** Incident
+- **Priority:** Medium
+- **Urgency / Impact:** Medium / Minor (Localized)
+- **Status:** Done
+- **Environment:** Simulated Service Desk Scenario
+
+### Issue Reported
+A user on a Windows 11 work laptop reported that their device showed connected to the office Wi-Fi, but browsers and Microsoft Teams had no internet access. Colleagues sitting nearby on Floor 2 were unaffected.
+
+### Initial Checks
+- Confirmed other users on the same floor and Wi-Fi network were online, isolating the problem to one laptop.
+
+### Troubleshooting Steps (Simulated)
+1. Opened Command Prompt and ran `ipconfig /all` to check the IP address, subnet mask, default gateway, and DNS servers.
+2. Found an APIPA address (`169.254.x.x`), showing the laptop failed to get a DHCP lease.
+3. Ran `ipconfig /release` followed by `ipconfig /renew` to request a fresh IP address.
+4. Ran `ipconfig /flushdns` to clear any stale DNS entries.
+5. Tested connectivity using `ping 8.8.8.8` and `nslookup google.com`.
+
+### Findings
+The laptop had fallen back to a `169.254.x.x` APIPA address because it didn't receive a valid IP lease from DHCP. Renewing the lease fixed both IP routing and DNS resolution.
+
+### Resolution
+Refreshed the DHCP lease and flushed the local DNS cache. Verified 0% packet loss on ping and proper DNS lookup, and confirmed with the user that Teams and web browsing were back to normal.
+
+### Customer Reply
+> Hi, your laptop wasn't picking up a valid network address from the office Wi-Fi, so I refreshed your network connection and cleared the local DNS cache. Everything is back online now. Let me know if it drops out again today, otherwise I'll close this off.
+
+### What I Learned
+- Seeing a `169.254.x.x` (APIPA) address immediately tells you Windows couldn't reach a DHCP server.
+- Testing `ping 8.8.8.8` first (raw IP) and `nslookup` second (domain name) helps separate basic network connectivity from DNS problems.
