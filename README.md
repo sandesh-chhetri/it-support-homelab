@@ -21,5 +21,14 @@ This homelab bridges my software development background with hands-on IT Support
 it-support-homelab/
 ├── README.md
 ├── screenshots/
+│   ├── 01-jira-queue.png
+│   ├── 02a-itsd1-details.png
+│   ├── 02b-itsd1-comments.png
+│   ├── 02c-itsd2-details.png
+│   ├── 02d-itsd2-comments.png
+│   ├── 02e-itsd3-details.png
+│   ├── 02f-itsd3-comments.png
+│   ├── 03a-itsd4-escalation.png
+│   └── 03b-itsd4-comments.png
 └── tickets/
     └── itsm-ticket-log.md
