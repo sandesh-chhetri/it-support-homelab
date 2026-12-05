@@ -147,3 +147,39 @@ Ticket remains open in **In Progress** and has been escalated to the L2 Network 
 ### What I Learned
 - Always check multi-user impact early—if several people across different networks hit the same failure pattern, stop troubleshooting one laptop and treat it as a higher-priority infrastructure incident.
 - A good L2 escalation includes specific timestamps, affected usernames, logs, and `tracert` results so the L2 engineer doesn't have to go back and ask basic questions.
+
+---
+
+## ITSD-5: New Starter Access Request - Finance Shared Mailbox & Teams Channel
+
+- **Type:** Service Request
+- **Priority:** Low
+- **Urgency / Impact:** Low / Minor (Localized)
+- **Status:** Done
+- **Environment:** Simulated Service Desk Scenario
+
+### Issue Reported
+The Finance Manager submitted an access request for a new Finance team starter to get access to the `finance@company.com` shared mailbox and the Finance Microsoft Teams channel.
+
+### Initial Checks
+- Checked that the ticket had written approval from the Finance Manager attached before granting access to departmental resources.
+- Verified the user's standard account was already active in Microsoft Entra ID.
+
+### Troubleshooting / Fulfilment Steps (Simulated)
+1. Verified line manager approval in line with Role-Based Access Control (RBAC) and Least Privilege policy.
+2. Added the new starter's account to the `SG-Finance-Staff` security group in Microsoft Entra ID to grant access to the Finance Teams workspace.
+3. Opened the Exchange Admin Center and granted the user **Full Access** and **Send As** permissions on the `finance@company.com` shared mailbox.
+4. Confirmed with the user that both the shared mailbox and Teams channel appeared after restarting Outlook.
+
+### Findings
+Standard onboarding access request with valid manager approval. Using security groups and shared mailbox delegation kept permissions clean and easy to audit.
+
+### Resolution
+Provisioned security group membership and shared mailbox permissions, verified access with the user, and closed the service request.
+
+### Customer Reply
+> Hi, welcome to the team! I've set up your access to the Finance shared mailbox and the Finance Teams channel. If the shared mailbox doesn't show up in Outlook straight away, give Outlook a quick restart and it should appear within 15 minutes. Let me know if you need any help getting settled in!
+
+### What I Learned
+- Never grant access to shared mailboxes or department channels without documented manager approval first.
+- Managing access through security groups (`SG-Finance-Staff`) is much cleaner and safer than assigning one-off permissions directly to individual users.
