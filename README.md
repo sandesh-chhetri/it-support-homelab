@@ -7,7 +7,7 @@ I come from a software development background and built this repo to practise ha
 ## Progress
 
 - [x] **Phase 1: Service Desk & Ticketing (Jira)** — Created and documented 5 support tickets (`ITSD-1` to `ITSD-5`), including an L2 escalation.
-- [ ] **Phase 2: Windows & Networking** — Running local network diagnostics (`ipconfig`, `nslookup`, `tracert`), Event Viewer, and Windows Services checks.
+- [x] **Phase 2: Windows & Networking** — TCP/IP, DNS break-and-fix, Event Viewer, and `Spooler` recovery in [`labs/phase2-windows-networking/README.md`](labs/phase2-windows-networking/README.md).
 - [ ] **Phase 3: Active Directory & Entra ID** — Setting up users, password resets, security groups, and Group Policy.
 - [ ] **Phase 4: PowerShell & Azure** — Writing basic admin scripts and practising Azure VM/network basics.
 
@@ -22,6 +22,15 @@ Full notes, troubleshooting steps, and replies for each ticket are in [`tickets/
 | **ITSD-3** | Outlook Desktop Client Stuck on "Disconnected" | Incident | Medium | Done |
 | **ITSD-4** | Corporate VPN Disconnecting Every 10 Minutes for Multiple Remote Staff | Incident | High | Escalated (L2) |
 | **ITSD-5** | New Starter Access Request - Finance Shared Mailbox & Teams Channel | Service Request | Low | Done |
+
+## Phase 2: Windows & Networking Labs
+
+Write-ups and screenshots are in [`labs/phase2-windows-networking/README.md`](labs/phase2-windows-networking/README.md):
+
+- **Lab 1:** TCP/IP, DHCP renewal, 4-layer `ping`, and ARP checks
+- **Lab 2:** DNS break-and-fix (`192.0.2.1` vs `8.8.8.8`) and `Test-NetConnection`
+- **Lab 3:** System log triage with `Get-WinEvent` (`3503`, `12`, `20`)
+- **Lab 4:** `Print Spooler` stop/start recovery and SCM log check
 
 ## Screenshots
 
@@ -46,4 +55,7 @@ Full notes, troubleshooting steps, and replies for each ticket are in [`tickets/
 it-support-homelab/
 ├── README.md
 ├── tickets/itsm-ticket-log.md
+├── labs/phase2-windows-networking/
+│   ├── README.md
+│   └── screenshots/
 └── screenshots/
