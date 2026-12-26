@@ -32,6 +32,14 @@ Write-ups and screenshots are in [`labs/phase2-windows-networking/README.md`](la
 - **Lab 3:** System log triage with `Get-WinEvent` (`3503`, `12`, `20`)
 - **Lab 4:** `Print Spooler` stop/start recovery and SCM log check
 
+## Phase 3: Active Directory & Group Policy
+
+Write-ups and screenshots are in [`labs/phase3-active-directory/README.md`](labs/phase3-active-directory/README.md):
+
+- **Lab 3A:** OUs (`Departments`, `Security Groups`, `Disabled Users`), test users (`jlee`, `arivera`), and `Finance_Shared_Mailbox` group
+- **Lab 3B:** Default Domain Policy account lockout settings (`10 minutes` duration/reset)
+- **Lab 3C:** PowerShell lockout check, unlock, password reset, and group verification
+
 ## Screenshots
 
 ![Jira Service Desk Queue](screenshots/01-jira-queue.png)
@@ -55,7 +63,11 @@ Write-ups and screenshots are in [`labs/phase2-windows-networking/README.md`](la
 it-support-homelab/
 ├── README.md
 ├── tickets/itsm-ticket-log.md
-├── labs/phase2-windows-networking/
-│   ├── README.md
-│   └── screenshots/
+├── labs/
+│   ├── phase2-windows-networking/
+│   │   ├── README.md
+│   │   └── screenshots/
+│   └── phase3-active-directory/
+│       ├── README.md
+│       └── screenshots/
 └── screenshots/
