@@ -1,0 +1,5 @@
+"Name","SamAccountName","Department","Enabled","LockedOut","LastLogonDate","Status"
+"Jordan Lee","jlee",,"True","False","Never","Never Logged On"
+"Sam Patel","spatel","IT","True","False","Never","Never Logged On"
+"Alex Rivera","arivera",,"True","False","Never","Never Logged On"
+"Maya Chen","mchen","Finance","True","False","Never","Never Logged On"

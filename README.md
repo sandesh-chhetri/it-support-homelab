@@ -6,10 +6,10 @@ I come from a software development background and built this repo to practise ha
 
 ## Progress
 
-- [x] **Phase 1: Service Desk & Ticketing (Jira)** — Created and documented 5 support tickets (`ITSD-1` to `ITSD-5`), including an L2 escalation.
-- [x] **Phase 2: Windows & Networking** — TCP/IP, DNS break-and-fix, Event Viewer, and `Spooler` recovery in [`labs/phase2-windows-networking/README.md`](labs/phase2-windows-networking/README.md).
-- [ ] **Phase 3: Active Directory & Entra ID** — Setting up users, password resets, security groups, and Group Policy.
-- [ ] **Phase 4: PowerShell & Azure** — Writing basic admin scripts and practising Azure VM/network basics.
+- [x] **Phase 1: Service Desk & Ticketing (Jira)** - Created and documented 5 support tickets (`ITSD-1` to `ITSD-5`), including an L2 escalation.
+- [x] **Phase 2: Windows & Networking** - TCP/IP, DNS break-and-fix, Event Viewer, and `Spooler` recovery in [`labs/phase2-windows-networking/README.md`](labs/phase2-windows-networking/README.md).
+- [x] **Phase 3: Active Directory & Entra ID** - Setting up users, password resets, security groups, and Group Policy.
+- [x] **Phase 4: PowerShell Automation** - Built commented scripts for bulk AD onboarding, account auditing, and system health checks in [`labs/phase4-powershell-automation/README.md`](labs/phase4-powershell-automation/README.md). *(Azure deferred for AZ-104.)*
 
 ## Phase 1: Jira Support Tickets (Simulated)
 
@@ -40,6 +40,14 @@ Write-ups and screenshots are in [`labs/phase3-active-directory/README.md`](labs
 - **Lab 3B:** Default Domain Policy account lockout settings (`10 minutes` duration/reset)
 - **Lab 3C:** PowerShell lockout check, unlock, password reset, and group verification
 
+## Phase 4: PowerShell Automation
+
+Scripts and screenshots are in [`labs/phase4-powershell-automation/README.md`](labs/phase4-powershell-automation/README.md):
+
+- **Lab 4A:** `New-ADUsersFromCSV.ps1` - bulk user onboarding from CSV
+- **Lab 4B:** `Get-ADHealthReport.ps1` - locked-out, disabled, and inactive account audit to CSV
+- **Lab 4C:** `Get-SystemHealth.ps1` - quick L1 server health and service status check
+
 ## Screenshots
 
 ![Jira Service Desk Queue](screenshots/01-jira-queue.png)
@@ -67,7 +75,11 @@ it-support-homelab/
 │   ├── phase2-windows-networking/
 │   │   ├── README.md
 │   │   └── screenshots/
-│   └── phase3-active-directory/
+│   ├── phase3-active-directory/
+│   │   ├── README.md
+│   │   └── screenshots/
+│   └── phase4-powershell-automation/
 │       ├── README.md
+│       ├── scripts/
 │       └── screenshots/
 └── screenshots/
